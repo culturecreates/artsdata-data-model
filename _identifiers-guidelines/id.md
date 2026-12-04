@@ -6,6 +6,8 @@ nav_order: 1
 
 ## Artsdata Guidelines about the @id property and URIs
 
+_Note: As of March 2026, the `@id` property is optional. If you are unable to assign local URIs to your entities, Artsdata can assign assign a generated URI, and then match it to an Artsdata URI._
+
 The Schema.org documentation does not, unfortunately, say much about the `"@id"` property, nor how to generate URIs for them. In order to make up for these shortfalls, Artsdata prepared the following guidelines. These guidelines are intended primarily for web developers.
 
 In these guidelines, the word “Thing” is borrowed from the Schema terminology to designate any real-world object, such as a specific event, place or person. It is synonymous with the term “entity” (commonly used in Artsdata documentation), in the sense of an object with an identity.
