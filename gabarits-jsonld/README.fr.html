@@ -50,11 +50,11 @@
 <meta property="og:url" content="http://docs.artsdata.ca/gabarits-jsonld/README.fr.html" />
 <meta property="og:site_name" content="Artsdata Documentation" />
 <meta property="og:type" content="article" />
-<meta property="article:published_time" content="2026-11-25T16:47:19+00:00" />
+<meta property="article:published_time" content="2026-12-04T19:40:00+00:00" />
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="Gabarits de données structurées d’événement" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-11-25T16:47:19+00:00","datePublished":"2026-11-25T16:47:19+00:00","description":"Gabarits de données structurées d’événement","headline":"Gabarits de données structurées d’événement","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/gabarits-jsonld/README.fr.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/gabarits-jsonld/README.fr.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-04T19:40:00+00:00","datePublished":"2026-12-04T19:40:00+00:00","description":"Gabarits de données structurées d’événement","headline":"Gabarits de données structurées d’événement","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/gabarits-jsonld/README.fr.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/gabarits-jsonld/README.fr.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -551,15 +551,12 @@ function goBack() {
   
 </h3>
     
-<p>Saisissez une URI (Uniform Resource Identifier) constituant un <a href="/identifiers-guidelines/identifier-recommendations.fr">identifiant pérenne</a> pour cet événement à l’intérieur du domaine du site web. L’URI de l’événement doit être différente de l’URL de la page web de l’événement, puisqu’il s’agit de deux <a href="https://schema.org/Thing"><em>choses</em></a> (ou <em>entités</em>) distinctes dans le contexte des données structurées Schema.org.</p>
 
-<p>Dans le cas d’une série de représentations d’un même spectacle, en plus de l’URI de la série, une URI distincte devrait être assignée à chaque représentation à l’aide de l’<a href="https://github.com/culturecreates/artsdata-data-model/blob/master/_gabarits-jsonld/Event/event_series.jsonld">Extension pour les Séries d’événements</a>. Assurez-vous qu’aucun sous-événement ne se voit assigner la même l’URI que l’objet de type <em>EventSeries</em>.</p>
+<p>La propriété <code class="language-plaintext highlighter-rouge">@id</code> est optionnelle. Si vos événements n’ont pas d’URI locales, Artsdata leur assignera une URI générée puis établira une correspondance avec une URI Artsdata. Si vous mettez en œuvre des URI locales, assurez-vous de vous référer aux <a href="/identifiers-guidelines/identifier-recommendations.fr">lignes directrices d’Artsdata pour les identifiant pérenne</a>.</p>
 
-<p>Dans le cas des festivals, il est recommandé d’attribuer à chaque événement une URI unique si tous les événements sont énumérés sur la même page web.</p>
+<p>Note : L’URI de l’événement doit être différente de l’URL de la page web de l’événement, puisqu’il s’agit de deux <a href="https://schema.org/Thing"><em>choses</em></a> (ou <em>entités</em>) distinctes dans le contexte des données structurées Schema.org.</p>
 
-<p>Si vous n’êtes pas en mesure d’attribuer une URI à chaque événement, incluant chaque représentation d’une série de représentations, alors il est préférable de ne pas utiliser la propriété <em>@id</em>.</p>
-
-<p><a href="/identifiers-guidelines/sameas.html.fr">En savoir plus à propos de la propriété @id et des URI locales</a></p>
+<p><a href="/identifiers-guidelines/identifier-recommendations.fr">En savoir plus à propos de la propriété @id et des identifiants pérennes</a></p>
 <h3 id="additionaltype">
   
   
