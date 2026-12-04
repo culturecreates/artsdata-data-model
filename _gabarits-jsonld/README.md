@@ -46,15 +46,11 @@ Please note that the festival templates are intended to represent information ab
 ## Details on key properties
 
 ### _@id_
-Enter a URI constituting a unique [persistent identifier]({{ base }}/identifiers-guidelines/identifier-recommendations.html) of the event within the website domain. The event's URI should be different from the web page's URI, because a "real-world object" and the web page describing it are two distinct [things](https://schema.org/Thing) (or _entities_) in Schema structured data.
+The `@id` property is optional. If you are unable to assign local URIs to your events, Artsdata can assign assign a generated URI, and then match it to an Artsdata URI. If you choose to implement local URIs, please refer to Artsdata's [persistent identifiers guidelines]({{ base }}/identifiers-guidelines/identifier-recommendations.html).
 
-For series of performances, in addition to the URI of the _EventSeries_ entity, a distinct URI should be assigned to each performance using the [Add-on for Event Series](https://github.com/culturecreates/artsdata-data-model/blob/master/_gabarits-jsonld/Event/event_series.jsonld). Make sure that no individual performance is assigned the same URI as the first-level _EventSeries_ entity.
+Note: The event's URI should be different from the web page's URL, because a "real-world object" and the web page describing it are two distinct [things](https://schema.org/Thing) (or _entities_) in Schema structured data.
 
-For festivals, it is recommended to assign each individual event a unique URI if they are all listed on the same webpage.
-
-If you are unable to assign a distinct URI to each event, including each performance of a series of performances, then it is preferable not to use the _@id_ property.
-
-[Read more about the @id property and local URIs](https://culturecreates.github.io/artsdata-data-model/id-and-uri-guidelines.html)
+[Read more about the @id property and persistent identifiers]({{ base }}/identifiers-guidelines/identifier-recommendations.html)
 
 ### [_additionalType_](https://schema.org/additionalType)
 Enter additional types corresponding to the particular type of event. Refer to the [Artsdata controlled vocabulary](https://culturecreates.github.io/artsdata-data-model/event-types.html) to identify the most appropriate type(s) of all performing arts event types. You can add as many _additionalType_ properties as needed to properly describe the event. As a default, we recommend the type [PerformingArtsEvent](http://kg.artsdata.ca/resource/PerformingArtsEvent), which denotes "a performing arts work performed for an audience".
