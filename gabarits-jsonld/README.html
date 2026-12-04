@@ -64,11 +64,11 @@
 <meta property="og:url" content="http://docs.artsdata.ca/gabarits-jsonld/README.html" />
 <meta property="og:site_name" content="Artsdata Documentation" />
 <meta property="og:type" content="article" />
-<meta property="article:published_time" content="2026-12-04T19:40:00+00:00" />
+<meta property="article:published_time" content="2026-12-04T19:43:46+00:00" />
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="Event Structured Data Templates" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-04T19:40:00+00:00","datePublished":"2026-12-04T19:40:00+00:00","description":"Event Structured Data Templates","headline":"Event Structured Data Templates","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/gabarits-jsonld/README.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/gabarits-jsonld/README.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-04T19:43:46+00:00","datePublished":"2026-12-04T19:43:46+00:00","description":"Event Structured Data Templates","headline":"Event Structured Data Templates","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/gabarits-jsonld/README.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/gabarits-jsonld/README.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -563,15 +563,11 @@ function goBack() {
   
 </h3>
     
-<p>Enter a URI constituting a unique <a href="/identifiers-guidelines/identifier-recommendations.html">persistent identifier</a> of the event within the website domain. The event’s URI should be different from the web page’s URI, because a “real-world object” and the web page describing it are two distinct <a href="https://schema.org/Thing">things</a> (or <em>entities</em>) in Schema structured data.</p>
+<p>The <code class="language-plaintext highlighter-rouge">@id</code> property is optional. If you are unable to assign local URIs to your events, Artsdata can assign assign a generated URI, and then match it to an Artsdata URI. If you choose to implement local URIs, please refer to Artsdata’s <a href="/identifiers-guidelines/identifier-recommendations.html">persistent identifiers guidelines</a>.</p>
 
-<p>For series of performances, in addition to the URI of the <em>EventSeries</em> entity, a distinct URI should be assigned to each performance using the <a href="https://github.com/culturecreates/artsdata-data-model/blob/master/_gabarits-jsonld/Event/event_series.jsonld">Add-on for Event Series</a>. Make sure that no individual performance is assigned the same URI as the first-level <em>EventSeries</em> entity.</p>
+<p>Note: The event’s URI should be different from the web page’s URL, because a “real-world object” and the web page describing it are two distinct <a href="https://schema.org/Thing">things</a> (or <em>entities</em>) in Schema structured data.</p>
 
-<p>For festivals, it is recommended to assign each individual event a unique URI if they are all listed on the same webpage.</p>
-
-<p>If you are unable to assign a distinct URI to each event, including each performance of a series of performances, then it is preferable not to use the <em>@id</em> property.</p>
-
-<p><a href="https://culturecreates.github.io/artsdata-data-model/id-and-uri-guidelines.html">Read more about the @id property and local URIs</a></p>
+<p><a href="/identifiers-guidelines/identifier-recommendations.html">Read more about the @id property and persistent identifiers</a></p>
 <h3 id="additionaltype">
   
   
