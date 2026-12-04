@@ -11,7 +11,7 @@ lang: fr
 Conformément aux spécifications du RDF pour les données ouvertes et liées, chaque entité nommée (comme par exemple un événement, un lieu ou une personne), classe et propriété chargée dans le triple store d’Artsdata doit être désignée par un identifiant pérenne exprimé sous la forme d’une adresse URI ([voir cet article](https://www.artsdata.ca/fr/ressources/bien-identifie) pour en apprendre plus à propos des identifiants pérennes).
 
 ### Identifiants pérennes supportés et recommandés
-Artsdata attribue ses propres identifiants pérennes (URI) aux entités nommées lorsqu’elles satisfont aux exigences minimale pour l’attribution d’identifiants. Les utilisateurs enregistrés peuvent créer eux-mêmes des URI pour les entités déjà chargées dans Artsdata. Ils peuvent aussi créer une URI Artsdata à partir d’une URI Wikidata. 
+Artsdata attribue ses propres identifiants pérennes (URI) aux entités nommées lorsqu’elles satisfont aux exigences minimale pour l’attribution d’identifiants. Les utilisateurs enregistrés peuvent utiliser la fonction « Réconcilier » pour créer eux-mêmes des URI pour les entités déjà chargées dans Artsdata. Ils peuvent aussi utiliser la fonction « [Réconcilier avec Wikidata]({{ base }}/reconcile-with-wikidata.html) » pour importer un enregistrement de données depuis Wikidata et lui créer une URI Artsdata. Dans les deux cas, si la réconciliation détecte un identifiant Artsdata existant pour l'entité, l'utilisateur peut lier l'identifiant Artsdata existant à l'identifiant externe, évitant ainsi de créer un doublon.
 
 Artsdata s’appuie aussi sur des URI externes. Artsdata supporte tous les identifiants pérennes de base de connaissances ouvertes, incluant :
 - Wikidata ;
