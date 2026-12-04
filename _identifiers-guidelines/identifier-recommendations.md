@@ -10,7 +10,7 @@ As per the W3C’s RDF specifications for linked open data, each named entity (f
 
 ### Supported and recommended persistent identifiers
 
-Artsdata assigns its own persistent identifiers (URIs) to named entities that meet minimum requirements for ID minting. Registered users can use the “Minter” feature to link or mint a new Artsdata ID for entities that are already loaded to the knowledge graph. They can also use the “Mint using Wikidata” feature to load a Wikidata item and mint a new Artsdata ID.
+Artsdata assigns its own persistent identifiers (URIs) to named entities that meet minimum requirements for ID minting. Registered users can use the “Reconcile” feature mint a new Artsdata ID (or link an existing one) for entities that are already loaded to the knowledge graph. They can also use the “[Reconcile with Wikidata]({{ base }}/reconcile-with-wikidata.html)” feature to load a Wikidata item and mint a new Artsdata ID (or link an existing one).
 
 Artsdata also relies on external URIs. Artsdata supports all persistent identifiers from open knowledge bases, including:
 - Wikidata;
