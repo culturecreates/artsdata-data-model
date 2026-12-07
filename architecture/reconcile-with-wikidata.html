@@ -58,17 +58,17 @@
 <meta name="generator" content="Jekyll v3.9.3" />
 <meta property="og:title" content="Reconcile with Wikidata" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="The Reconcile with Wikidata tool allows registered Artsdata users to load an existing Wikidata entity into Artsdata and assign it an Artsdata ID. Use it when a person, organization, place, or other relevant entity already has a Wikidata record. The tool lets you check for a corresponding entity in Artsdata, link the Wikidata entity to an existing Artsdata ID when a match is found, or mint a new Artsdata ID when needed." />
-<meta property="og:description" content="The Reconcile with Wikidata tool allows registered Artsdata users to load an existing Wikidata entity into Artsdata and assign it an Artsdata ID. Use it when a person, organization, place, or other relevant entity already has a Wikidata record. The tool lets you check for a corresponding entity in Artsdata, link the Wikidata entity to an existing Artsdata ID when a match is found, or mint a new Artsdata ID when needed." />
+<meta name="description" content="The Reconcile with Wikidata tool allows registered Artsdata users to connect an existing Wikidata item with an Artsdata record." />
+<meta property="og:description" content="The Reconcile with Wikidata tool allows registered Artsdata users to connect an existing Wikidata item with an Artsdata record." />
 <link rel="canonical" href="http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html" />
 <meta property="og:url" content="http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html" />
 <meta property="og:site_name" content="Artsdata Documentation" />
 <meta property="og:type" content="article" />
-<meta property="article:published_time" content="2026-12-04T20:07:31+00:00" />
+<meta property="article:published_time" content="2026-12-07T15:41:22+00:00" />
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="Reconcile with Wikidata" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-04T20:07:31+00:00","datePublished":"2026-12-04T20:07:31+00:00","description":"The Reconcile with Wikidata tool allows registered Artsdata users to load an existing Wikidata entity into Artsdata and assign it an Artsdata ID. Use it when a person, organization, place, or other relevant entity already has a Wikidata record. The tool lets you check for a corresponding entity in Artsdata, link the Wikidata entity to an existing Artsdata ID when a match is found, or mint a new Artsdata ID when needed.","headline":"Reconcile with Wikidata","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-07T15:41:22+00:00","datePublished":"2026-12-07T15:41:22+00:00","description":"The Reconcile with Wikidata tool allows registered Artsdata users to connect an existing Wikidata item with an Artsdata record.","headline":"Reconcile with Wikidata","mainEntityOfPage":{"@type":"WebPage","@id":"http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://docs.artsdata.ca/assets/images/Artsdata_Logo_Circle.svg"}},"url":"http://docs.artsdata.ca/architecture/reconcile-with-wikidata.html"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -519,9 +519,17 @@ function goBack() {
 </h1>
     
 
-<p>The Reconcile with Wikidata tool allows registered Artsdata users to load an existing Wikidata entity into Artsdata and assign it an Artsdata ID. Use it when a person, organization, place, or other relevant entity already has a Wikidata record. The tool lets you check for a corresponding entity in Artsdata, link the Wikidata entity to an existing Artsdata ID when a match is found, or mint a new Artsdata ID when needed.</p>
+<p>The <a href="https://kg.artsdata.ca/en/mint/wikidata">Reconcile with Wikidata</a> tool allows registered Artsdata users to connect an existing Wikidata item with an Artsdata record.</p>
 
-<p>In a simple case, the Wikidata class and Artsdata type will not need to be changed. More advanced cases may require you to manually select or edit the class or type. Detailed written instructions will be added to this page soon.</p>
+<p>Use this tool when a person, organization, or place already has a Wikidata item. You can:</p>
+
+<ul>
+  <li>link the Wikidata item to an existing Artsdata ID;</li>
+  <li>mint a new Artsdata ID when no matching record exists; and</li>
+  <li>import selected information from Wikidata into Artsdata.</li>
+</ul>
+
+<p>Reconciliation creates a validated connection between the Wikidata ID and the Artsdata ID. This helps Artsdata identify records that describe the same entity and prevents duplicate Artsdata IDs from being created.</p>
 <h2 id="before-you-begin">
   
   
@@ -531,7 +539,233 @@ function goBack() {
 </h2>
     
 
-<p>Sign in to Artsdata and have the Wikidata URL or QID for the entity you want to reconcile. Before minting a new Artsdata ID, verify that none of the suggested Artsdata records represents the same entity.</p>
+<p>Sign in to Artsdata and have one of the following:</p>
+
+<ul>
+  <li>the Wikidata URL for the entity;</li>
+  <li>its Wikidata QID, such as <code class="language-plaintext highlighter-rouge">Q12345</code>; or</li>
+  <li>its name, if you need to search for the Wikidata item.</li>
+</ul>
+
+<p>It can also be helpful to open the Wikidata item in another browser tab. Review its description, <code class="language-plaintext highlighter-rouge">instance of</code> statements, location, official website, and other identifying information to make sure you select the correct entity.</p>
+
+<blockquote>
+  <p><strong>Important:</strong> Before minting a new Artsdata ID, carefully review every suggested Artsdata record. If one of the suggestions represents the same entity, link the records instead of creating a duplicate.</p>
+</blockquote>
+<h2 id="simple-reconciliation">
+  
+  
+    <a href="#simple-reconciliation" class="anchor-heading" aria-labelledby="simple-reconciliation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Simple reconciliation
+  
+  
+</h2>
+    
+
+<p>Use this workflow when the default Wikidata class and Artsdata type are correct.</p>
+
+<ol>
+  <li>
+    <p>Open the <a href="https://kg.artsdata.ca/en/mint/wikidata">Reconcile with Wikidata</a> tool.</p>
+  </li>
+  <li>
+    <p>Select the general kind of entity you are reconciling:</p>
+
+    <ul>
+      <li><strong>Person</strong></li>
+      <li><strong>Organization</strong></li>
+      <li><strong>Place</strong></li>
+    </ul>
+  </li>
+  <li>
+    <p>Leave the default <strong>Wikidata type</strong> unchanged. The tool uses your selection to provide an appropriate Wikidata class for the search.</p>
+  </li>
+  <li>
+    <p>Enter the entity’s Wikidata URL, QID, or name.</p>
+  </li>
+  <li>
+    <p>Select <strong>Search Wikidata</strong>.</p>
+  </li>
+  <li>
+    <p>Review the Wikidata result and confirm that it represents the correct entity. Do not rely on the name alone. Check the description, entity type, location, website, and other available details.</p>
+  </li>
+  <li>
+    <p>Continue to the Artsdata results. The tool will search for existing Artsdata records that may represent the same entity.</p>
+  </li>
+  <li>
+    <p>Review the suggested Artsdata records and complete one of the following actions:</p>
+
+    <ul>
+      <li><strong>If a matching Artsdata record exists:</strong> select it and use the link action to connect the Wikidata ID with the existing Artsdata ID.</li>
+      <li><strong>If no matching Artsdata record exists:</strong> select <strong>Mint</strong> to create a new Artsdata ID and import the entity from Wikidata.</li>
+    </ul>
+  </li>
+  <li>
+    <p>Browse to the Artsdata record and verify the result. The Wikidata ID should appear as a validated external identifier.</p>
+  </li>
+</ol>
+<h2 id="advanced-reconciliation">
+  
+  
+    <a href="#advanced-reconciliation" class="anchor-heading" aria-labelledby="advanced-reconciliation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Advanced reconciliation
+  
+  
+</h2>
+    
+
+<p>More complex cases may require you to change the Wikidata class, the Artsdata type, or both.</p>
+
+<p>These settings serve different purposes:</p>
+
+<ul>
+  <li>The <strong>Wikidata class</strong> limits or guides the search for an item in Wikidata.</li>
+  <li>The <strong>Artsdata type</strong> determines how the entity is represented in Artsdata.</li>
+</ul>
+
+<p>Changing one does not automatically correct the other.</p>
+<h3 id="manually-change-the-wikidata-class">
+  
+  
+    <a href="#manually-change-the-wikidata-class" class="anchor-heading" aria-labelledby="manually-change-the-wikidata-class"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Manually change the Wikidata class
+  
+  
+</h3>
+    
+
+<p>The interface displays the Wikidata class in the <strong>Wikidata type</strong> field. The default value is based on whether you selected Person, Organization, or Place.</p>
+
+<p>Change this value when the correct Wikidata item does not appear because it uses a more specific or different <code class="language-plaintext highlighter-rouge">instance of</code> classification.</p>
+
+<ol>
+  <li>
+    <p>Select the appropriate general Artsdata category: Person, Organization, or Place.</p>
+  </li>
+  <li>
+    <p>Locate the <strong>Wikidata type</strong> field.</p>
+  </li>
+  <li>
+    <p>Remove or replace the default Wikidata class.</p>
+  </li>
+  <li>
+    <p>Enter the label or QID of the class used by the Wikidata item. When possible, use the class shown in the item’s <code class="language-plaintext highlighter-rouge">instance of</code> (<code class="language-plaintext highlighter-rouge">P31</code>) statement.</p>
+  </li>
+  <li>
+    <p>Select the exact class from the suggested results. Check its QID to avoid choosing another class with a similar label.</p>
+  </li>
+  <li>
+    <p>Search for the entity again.</p>
+  </li>
+  <li>
+    <p>Confirm that the returned Wikidata item represents the intended entity before continuing to the Artsdata matches.</p>
+  </li>
+</ol>
+
+<p>For example, a performing group may use a specific Wikidata class such as a musical group or theatre company while still being represented as an <strong>Organization</strong> in Artsdata. A theatre building may use a specific Wikidata class while being represented as a <strong>Place</strong> in Artsdata.</p>
+
+<p>Changing the class in the Reconcile with Wikidata tool does not edit the Wikidata item itself. If the item has an incorrect <code class="language-plaintext highlighter-rouge">instance of</code> statement, correct the Wikidata record or seek assistance before reconciling it.</p>
+<h3 id="manually-change-the-artsdata-type">
+  
+  
+    <a href="#manually-change-the-artsdata-type" class="anchor-heading" aria-labelledby="manually-change-the-artsdata-type"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Manually change the Artsdata type
+  
+  
+</h3>
+    
+
+<p>Change the Artsdata type when the correct Wikidata item has been selected but the proposed Artsdata type does not accurately describe what the item represents.</p>
+
+<ol>
+  <li>
+    <p>Review the selected Wikidata item and determine whether it represents a person, an organization, or a physical place.</p>
+  </li>
+  <li>
+    <p>Locate the proposed <strong>Artsdata type</strong>.</p>
+  </li>
+  <li>
+    <p>Select the correct Artsdata type:</p>
+
+    <ul>
+      <li><strong>Person</strong> for an individual;</li>
+      <li><strong>Organization</strong> for a company, performing group, presenter, producer, or other organization; or</li>
+      <li><strong>Place</strong> for a physical venue, building, or other location.</li>
+    </ul>
+  </li>
+  <li>
+    <p>Review the suggested Artsdata matches again. Changing the type may change which existing records are considered possible matches.</p>
+  </li>
+  <li>
+    <p>Link the Wikidata item to the correct Artsdata record, or mint a new Artsdata ID if no match exists.</p>
+  </li>
+</ol>
+
+<p>Changing the Artsdata type does not change the Wikidata class or edit the Wikidata item.</p>
+<h3 id="distinguish-an-organization-from-a-place">
+  
+  
+    <a href="#distinguish-an-organization-from-a-place" class="anchor-heading" aria-labelledby="distinguish-an-organization-from-a-place"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Distinguish an organization from a place
+  
+  
+</h3>
+    
+
+<p>Names alone can be misleading. A theatre, gallery, or cultural centre may refer to:</p>
+
+<ul>
+  <li>an organization that presents or produces events;</li>
+  <li>the physical venue where events take place; or</li>
+  <li>two separate entities that share a name.</li>
+</ul>
+
+<p>Check what the Wikidata item actually represents before selecting the Artsdata type. An organization and the building it operates should normally have separate identifiers. Do not link an organization item to an Artsdata Place record, or a place item to an Artsdata Organization record, simply because their names are identical.</p>
+
+<p>If an apparent match has a conflicting type, stop and investigate before linking or minting.</p>
+<h2 id="refresh-an-artsdata-record-from-wikidata">
+  
+  
+    <a href="#refresh-an-artsdata-record-from-wikidata" class="anchor-heading" aria-labelledby="refresh-an-artsdata-record-from-wikidata"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Refresh an Artsdata record from Wikidata
+  
+  
+</h2>
+    
+
+<p>After an Artsdata ID and a Wikidata ID have been reconciled, information can be imported or refreshed from Wikidata.</p>
+
+<ol>
+  <li>
+    <p>Browse to the Artsdata record.</p>
+  </li>
+  <li>
+    <p>Select <strong>Refresh</strong>.</p>
+  </li>
+  <li>
+    <p>Select <strong>Wikidata</strong> as the source.</p>
+  </li>
+  <li>
+    <p>Wait while Artsdata retrieves the Wikidata information and calculates which statements could be added or removed.</p>
+  </li>
+  <li>
+    <p>Review the proposed changes.</p>
+  </li>
+  <li>
+    <p>Select <strong>Update</strong> to apply the approved information to the Artsdata record.</p>
+  </li>
+</ol>
+
+<p>Retrieving information from Wikidata may take longer when its services are busy.</p>
+<h2 id="troubleshooting">
+  
+  
+    <a href="#troubleshooting" class="anchor-heading" aria-labelledby="troubleshooting"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Troubleshooting
+  
+  
+</h2>
+    
+
+<ul>
+  <li><strong>The correct Wikidata item does not appear:</strong> verify the QID, try searching with the exact QID, and check whether the Wikidata class needs to be changed.</li>
+  <li><strong>A possible Artsdata duplicate appears:</strong> open the suggested record and compare its identifying information. Link it if it represents the same entity.</li>
+  <li><strong>The entity could be either an organization or a place:</strong> determine whether the Wikidata item describes the institution or the physical venue before selecting the Artsdata type.</li>
+  <li><strong>No suitable Artsdata type is available:</strong> do not force the entity into an inaccurate type or mint a duplicate. Contact <a href="mailto:artsdata-support@capacoa.ca">Artsdata support</a> for assistance.</li>
+</ul>
 <h2 id="video-tutorial">
   
   
@@ -541,9 +775,7 @@ function goBack() {
 </h2>
     
 
-<p>https://www.youtube.com/watch?v=WjuMRAZlzjo</p>
-
-<p>Watch this video tutorial to learn more!</p>
+<p><a href="https://www.youtube.com/watch?v=WjuMRAZlzjo">Open the video tutorial on YouTube</a>.</p>
 
           
 
