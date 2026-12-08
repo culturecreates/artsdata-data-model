@@ -65,9 +65,10 @@ Le [triplestore d'Artsdata]({{ base }}/architecture/triple-store.html), est un t
 ### Consommateurs de données
 
 Artsdata offre plusieurs modes d'accès pour les consommateurs de données désirant utiliser les données exposées par le biais d'Artsdata :
-* Naviguer l'interface du graphe de connaissances à [kg.artsdata.ca](https://kg.artsdata.ca/) ;
+* Naviguer l'interface du graphe de connaissances à [kg.artsdata.ca](https://kg.artsdata.ca/) pour consulter les rapports, les flux de données (c.-à-d., les différentes sources de données) et les ressources (c.-à-d., les enregistrements de données) ;
+* Déréférencer l'identifiant pérenne d'une ressource pour accéder à différentes représentations de ses métadonnées — au format HTML, JSON-LD ou Turtle ;
+* Télécharger les données d'une resources au format JSON-LD pour Schema.org, ce qui permet ensuite de les intégrer à une page web ; 
 * Appeler l'[API de réconciliation]({{ base }}/architecture/reconciliation.html) pour récupérer les identifiants pérennes&nbsp;;
-* Déréférencer les identifiants pérennes pour récupérer les métadonnées associées au format JSON-LD ;
 * Appeler l'[API de requête]({{ base }}/architecture/query-api.html) RESTfull d'Artsdata ;
 * S'abonner à un [flux iCalendar](https://kg.artsdata.ca/ical) personnalisé par l'entremise du [serveur iCal]({{ base }}/architecture/ical.html)&nbsp;;
 * Effectuer une requête sur le [terminal SPARQL]({{ base }}/architecture/sparql.html) d'Artsdata ;
