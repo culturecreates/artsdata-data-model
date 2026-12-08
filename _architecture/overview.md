@@ -85,9 +85,10 @@ The Artsdata triplestore is a standard (compliant with W3C Standards) RDF triple
 ### Data consumers
 
 Data consumers wanting to use the data can access it in a number of ways: 
-* Browse the knowledge graph interface at [kg.artsdata.ca](https://kg.artsdata.ca/);
+* Browse the knowledge graph interface at [kg.artsdata.ca](https://kg.artsdata.ca/) to explore reports, data sources (i.e., data feeds), and data resources (i.e., data records);
+* Dereference (i.e., crawl) an Artsdata persistent identifier to access the resource's metadata in various formats, including HTML, JSON-LD and Turtle;
+* Download a JSON-LD script for a single resource, which can then be copied and pasted on a web page;
 * Call the [Artsdata Reconciliation API](https://culturecreates.github.io/artsdata-data-model/architecture/reconciliation.html) to retrieve persistent identifiers;
-* Crawl persistent identifiers to access the associated metadata in JSON-LD format;
 * Call the RESTfull [Artsdata Query API](https://culturecreates.github.io/artsdata-data-model/architecture/query-api.html);
 * Subscribe to a custom iCalendar subscription feed via the [iCal Server](https://culturecreates.github.io/artsdata-data-model/architecture/ical.html);
 * Call the [Artsdata SPARQL endpoint](https://culturecreates.github.io/artsdata-data-model/architecture/sparql.html);
