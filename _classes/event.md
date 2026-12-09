@@ -16,7 +16,7 @@ In your structured data, events can be categorized with additional event types f
 
 In addition to concepts from the Artsdata event types controlled vocabulary, Artsdata accepts Schema.org Event sub-types as well as Wikidata concepts.
 
-Once your published data is loaded into Artsdata, your events will automatically be assigned Artsdata EventTypes using the property [ado:hasEventType](http://kg.artsdata.ca/ontology/hasEventType).
+Once your published data is loaded into Artsdata, your events will automatically be assigned Artsdata EventTypes using the property [ado:hasEventTypeConcept](http://kg.artsdata.ca/ontology/hasEventTypeConcept).
 
 ## Minimal requirements for minting or linking Artsdata IDs for Events
 
