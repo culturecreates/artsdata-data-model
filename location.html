@@ -142,7 +142,7 @@
   <nav aria-label="Main" id="site-nav" class="site-nav">
   
   
-    <ul class="nav-list"><li class="nav-list-item"><a href="/ontology/generators/" class="nav-list-link">Ontology graph generators</a></li></ul>
+    <ul class="nav-list"><li class="nav-list-item"><a href="/ontology/generators/" class="nav-list-link">Ontology graph generators</a></li><li class="nav-list-item"><a href="/shacl/" class="nav-list-link">SHACL shapes</a></li></ul>
   
     
     
@@ -472,6 +472,75 @@ function goBack() {
     },
 </code></pre></div></div>
 <p><em>Note that the Artsdata and Wikidata URIs under <code class="language-plaintext highlighter-rouge">sameAs</code> point to the Salle Desjardins performance hall inside Centre des arts Juliette-Lassonde.</em></p>
+<h2 id="online-and-hybrid-events">
+  
+  
+    <a href="#online-and-hybrid-events" class="anchor-heading" aria-labelledby="online-and-hybrid-events"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Online and hybrid events
+  
+  
+</h2>
+    
+
+<p>An event’s <code class="language-plaintext highlighter-rouge">location</code> can be a physical <code class="language-plaintext highlighter-rouge">Place</code>, an online <a href="./classes/virtual-location.html"><code class="language-plaintext highlighter-rouge">VirtualLocation</code></a>, or both:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th><code class="language-plaintext highlighter-rouge">location</code></th>
+      <th><code class="language-plaintext highlighter-rouge">eventAttendanceMode</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>In person</td>
+      <td>one <code class="language-plaintext highlighter-rouge">Place</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OfflineEventAttendanceMode</code></td>
+    </tr>
+    <tr>
+      <td>Online</td>
+      <td>one or more <code class="language-plaintext highlighter-rouge">VirtualLocation</code> entities</td>
+      <td><code class="language-plaintext highlighter-rouge">OnlineEventAttendanceMode</code></td>
+    </tr>
+    <tr>
+      <td>Hybrid</td>
+      <td>one <code class="language-plaintext highlighter-rouge">Place</code> and one or more <code class="language-plaintext highlighter-rouge">VirtualLocation</code> entities</td>
+      <td><code class="language-plaintext highlighter-rouge">MixedEventAttendanceMode</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>An event can have only one <code class="language-plaintext highlighter-rouge">Place</code>. If the same performance is streamed on more than one platform, add one <code class="language-plaintext highlighter-rouge">VirtualLocation</code> per platform.</p>
+
+<p>Give each <code class="language-plaintext highlighter-rouge">VirtualLocation</code> a <code class="language-plaintext highlighter-rouge">url</code> pointing to where the audience can watch or join the event, such as the streaming or webinar page. A <code class="language-plaintext highlighter-rouge">name</code> (for example, the platform’s name) is optional. A <code class="language-plaintext highlighter-rouge">VirtualLocation</code> without a <code class="language-plaintext highlighter-rouge">url</code> is accepted, but Artsdata reports a warning.</p>
+
+<p>Example of a hybrid event:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+"location": [
+   {
+      "@type": "Place",
+      "name": "Salle Desjardins",
+      "sameAs": "http://kg.artsdata.ca/resource/K2-227",
+      "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Saint-Hyacinthe",
+         "addressRegion": "QC",
+         "postalCode": "J2S 9E2",
+         "streetAddress": "1705 Rue Saint-Antoine",
+         "addressCountry": "CA"
+      }
+   },
+   {
+      "@type": "VirtualLocation",
+      "name": "Livestream",
+      "url": "https://example.com/livestream"
+   }
+],
+</code></pre></div></div>
+
+<p>For an online event, leave out the <code class="language-plaintext highlighter-rouge">Place</code> and use <code class="language-plaintext highlighter-rouge">OnlineEventAttendanceMode</code>. Since an online event has no venue to take a time zone from, include the time zone offset in <code class="language-plaintext highlighter-rouge">startDate</code> (for example, <code class="language-plaintext highlighter-rouge">2027-03-15T19:30:00-05:00</code>).</p>
+
+<p>Artsdata keeps the <code class="language-plaintext highlighter-rouge">name</code> and <code class="language-plaintext highlighter-rouge">url</code> of each <code class="language-plaintext highlighter-rouge">VirtualLocation</code>. A <code class="language-plaintext highlighter-rouge">VirtualLocation</code> does not get its own Artsdata ID: it stays part of its event.</p>
 <h2 id="good-practices-regarding-location-sameas">
   
   

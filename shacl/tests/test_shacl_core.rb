@@ -243,4 +243,81 @@ class TestShaclCore < Minitest::Test
   def test_person_origin_ec_pointing_to_non_wikidata_uri_is_violation
     assert_includes violations, adr("person2")
   end
+
+  # ---- hybrid and online events (schema:location with VirtualLocations) ----
+
+  def location_violation_shapes(focus)
+    ShaclTestHelper.shapes_reporting(self.class.report, focus, ShaclTestHelper::SH.Violation)
+  end
+
+  def test_hybrid_event_with_one_virtual_location_has_no_violations
+    refute_includes violations, adr("eventHybrid1")
+  end
+
+  def test_hybrid_event_with_two_virtual_locations_has_no_violations
+    refute_includes violations, adr("eventHybrid2")
+  end
+
+  def test_online_event_with_one_virtual_location_and_no_place_has_no_violations
+    refute_includes violations, adr("eventOnline1")
+  end
+
+  def test_online_event_with_two_virtual_locations_and_no_place_has_no_violations
+    refute_includes violations, adr("eventOnline2")
+  end
+
+  def test_valid_virtual_locations_have_no_violations_or_warnings
+    [genid("1111111111111111"), genid("2222222222222222")].each do |virtual_location|
+      refute_includes violations, virtual_location
+      refute_includes warnings, virtual_location
+    end
+  end
+
+  def test_virtual_location_without_url_is_warning_not_violation
+    # The Warning is on the VirtualLocation (ads:VirtualLocationShape targets
+    # schema:VirtualLocation), not on the event.
+    assert_includes warnings, genid("3333333333333333")
+    refute_includes violations, genid("3333333333333333")
+    refute_includes violations, adr("eventHybridNoUrl")
+    refute_includes warnings, adr("eventHybridNoUrl")
+  end
+
+  def test_event_with_two_places_is_violation
+    assert_includes location_violation_shapes(adr("eventTwoPlaces")), ads("SinglePlaceLocationSh")
+  end
+
+  def test_event_with_two_places_and_a_virtual_location_is_violation
+    assert_includes location_violation_shapes(adr("eventTwoPlacesOnline")), ads("SinglePlaceLocationSh")
+  end
+
+  def test_one_place_with_virtual_locations_does_not_trigger_single_place_rule
+    %w[eventHybrid1 eventHybrid2 eventOnline2].each do |event|
+      refute_includes location_violation_shapes(adr(event)), ads("SinglePlaceLocationSh")
+    end
+  end
+
+  def test_untyped_genid_location_is_violation
+    assert_includes location_violation_shapes(adr("eventUntypedGenid")), ads("LocationSh")
+  end
+
+  def test_virtual_location_that_is_not_a_genid_is_violation
+    assert_includes location_violation_shapes(adr("eventExternalVirtualLocation")), ads("LocationSh")
+    assert_includes location_violation_shapes(ext("virtualLocation1")), ads("VirtualLocationShape")
+  end
+
+  def test_virtual_location_with_extra_property_is_violation
+    # Closed shape: the mint transform copies only rdf:type, schema:name and
+    # schema:url. The event itself is valid.
+    assert_includes location_violation_shapes(genid("5555555555555555")), ads("VirtualLocationShape")
+    refute_includes violations, adr("eventExtraProperty")
+  end
+
+  def test_virtual_location_with_malformed_genid_is_violation
+    assert_includes location_violation_shapes(genid("not-a-hash")), ads("VirtualLocationShape")
+    refute_includes violations, adr("eventBadGenid")
+  end
+
+  def test_event_missing_location_is_reported_by_location_shape
+    assert_includes location_violation_shapes(adr("event3")), ads("LocationSh")
+  end
 end

@@ -122,7 +122,7 @@ ads:AddressSh
     sh:minCount 0 ;
     sh:node ads:PostalAddressShape .
 
-# Like shacl_artsdata.ttl's ads:PostalAddressShape (external submissions),
+# Like the dataset SHACL's ads:PostalAddressShape (external submissions),
 # every subfield here is mandatory (sh:minCount 1). Organization addresses
 # are looser: see ads:OrganizationPostalAddressShape, where all subfields
 # are optional.

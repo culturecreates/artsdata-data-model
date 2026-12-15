@@ -7,20 +7,22 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
 ####################################################
-# Artsdata CORE Graph SHACL Shapes v2.0
+# Artsdata CORE Graph SHACL Shapes v2.1
 ####################################################
 #
 # Description:
 # Validates the Artsdata CORE graph (the reconciled, Artsdata-minted graph
 # published at kg.artsdata.ca) for Event, LivePerformanceWork, Organization,
 # Place and Person. This is a different graph, with different rules, from
-# what shacl/shacl_artsdata.ttl validates (raw data POSTed by external
-# providers to the Artsdata Databus, per shacl_reports.md).
+# what the dataset SHACL validates (raw data POSTed by external providers to
+# the Artsdata Databus, per shacl_reports.md). The dataset SHACL is
+# maintained in artsdata-api (app/services/shacl/shacl_artsdata.ttl): see
+# shacl/README.md.
 #
 # One file per class, all sharing the ads: (http://kg.artsdata.ca/shacl/)
 # namespace and meant to always be loaded together as a single shapes graph:
 #   shacl_artsdata_common.ttl              -- property shapes reused across classes (this file)
-#   shacl_artsdata_event.ttl               -- schema:Event / ado:Event (and EventSeries)
+#   shacl_artsdata_event.ttl               -- schema:Event / ado:Event (and EventSeries, VirtualLocation)
 #   shacl_artsdata_liveperformancework.ttl -- ado:LivePerformanceWork
 #   shacl_artsdata_organization.ttl        -- schema:Organization
 #   shacl_artsdata_place.ttl               -- schema:Place
@@ -87,6 +89,17 @@
 # items -- e.g. a subclass, via skos:broader*, of Indigenous peoples
 # (wd:Q103817) -- not Artsdata-minted adr: concepts. ads:OriginECSh enforces
 # that below.
+#
+# schema:location is a second exception: besides its one adr: schema:Place,
+# an event may have schema:VirtualLocation values (hybrid and online events).
+# A VirtualLocation is nested data, never minted: the mint pipeline
+# skolemizes it to http://kg.artsdata.ca/genid/<16 hex> from a hash of its
+# own triples, so identical VirtualLocations share one genid. See
+# ads:LocationSh and ads:VirtualLocationShape in shacl_artsdata_event.ttl.
+#
+# Changes:
+# v2.1 -- schema:location allows genid schema:VirtualLocations alongside or
+#         instead of the adr: Place; at most one adr: Place (artsdata-data-model#537).
 ####################################################
 
 

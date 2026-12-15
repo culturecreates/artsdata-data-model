@@ -42,6 +42,25 @@ module ShaclTestHelper
           .to_set
   end
 
+  # Returns the Set of sh:sourceShape IRIs that reported focus at the given
+  # severity. A shape declared inline (a blank node) is skipped, so assert
+  # on named shapes such as ads:LocationSh.
+  def shapes_reporting(report, focus, severity)
+    report.results
+          .select { |result| result.focus == focus && result.resultSeverity == severity }
+          .map(&:shape)
+          .select(&:uri?)
+          .to_set
+  end
+
+  def ads(name)
+    RDF::URI("http://kg.artsdata.ca/shacl/#{name}")
+  end
+
+  def genid(hash)
+    RDF::URI("http://kg.artsdata.ca/genid/#{hash}")
+  end
+
   def adr(name)
     RDF::URI("http://kg.artsdata.ca/resource/#{name}")
   end
