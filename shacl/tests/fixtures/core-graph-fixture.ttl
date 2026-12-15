@@ -1,6 +1,7 @@
 @prefix ado:    <http://kg.artsdata.ca/ontology/> .
 @prefix adr:    <http://kg.artsdata.ca/resource/> .
 @prefix ext:    <http://example-provider.com/> .
+@prefix genid:  <http://kg.artsdata.ca/genid/> .
 @prefix schema: <http://schema.org/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
@@ -214,6 +215,109 @@ adr:event7 a schema:Event ;
     schema:startDate "2026-12-11T20:00:00"^^xsd:dateTime ;
     schema:location adr:place1 ;
     ado:hasEventTypeConcept adr:BadLabelEventType .
+
+
+# ================= HYBRID AND ONLINE EVENTS =================
+# An event's schema:location is at most one adr: Place plus any number of
+# skolemized VirtualLocations (genid: + 16 hex). Every event below is
+# otherwise valid, so a violation on it comes from its locations.
+
+adr:place10 a schema:Place ;
+    schema:name "Second Hall" .
+
+genid:1111111111111111 a schema:VirtualLocation ;
+    schema:name "Zoom"@en ;
+    schema:url <https://zoom.us/j/1> .
+
+genid:2222222222222222 a schema:VirtualLocation ;
+    schema:name "YouTube"@en ;
+    schema:url <https://youtube.com/live/2> .
+
+# Valid, but no url: a Warning on the VirtualLocation itself
+genid:3333333333333333 a schema:VirtualLocation ;
+    schema:name "Virtuel"@fr .
+
+# Invalid: not typed schema:VirtualLocation
+genid:4444444444444444 schema:name "Untyped"@en .
+
+# Invalid: a property the mint transform never copies (closed shape)
+genid:5555555555555555 a schema:VirtualLocation ;
+    schema:url <https://example.org/stream> ;
+    schema:description "Extra property"@en .
+
+# Invalid: not a 16-hex genid
+genid:not-a-hash a schema:VirtualLocation ;
+    schema:url <https://example.org/other-stream> .
+
+# Invalid: a source VirtualLocation IRI, not skolemized
+ext:virtualLocation1 a schema:VirtualLocation ;
+    schema:url <https://example.org/source-stream> .
+
+# Valid: hybrid, one place and one VirtualLocation
+adr:eventHybrid1 a schema:Event ;
+    schema:name "Hybrid Event" ;
+    schema:startDate "2027-01-10T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, genid:1111111111111111 .
+
+# Valid: hybrid, one place and two VirtualLocations
+adr:eventHybrid2 a schema:Event ;
+    schema:name "Hybrid Event, Two Streams" ;
+    schema:startDate "2027-01-11T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, genid:1111111111111111, genid:2222222222222222 .
+
+# Valid: online, one VirtualLocation and no place
+adr:eventOnline1 a schema:Event ;
+    schema:name "Online Event" ;
+    schema:startDate "2027-01-12T20:00:00"^^xsd:dateTime ;
+    schema:location genid:1111111111111111 .
+
+# Valid: online, two VirtualLocations and no place
+adr:eventOnline2 a schema:Event ;
+    schema:name "Online Event, Two Streams" ;
+    schema:startDate "2027-01-13T20:00:00"^^xsd:dateTime ;
+    schema:location genid:1111111111111111, genid:2222222222222222 .
+
+# Valid event (the Warning is on genid:3333333333333333): hybrid, VirtualLocation without a url
+adr:eventHybridNoUrl a schema:Event ;
+    schema:name "Hybrid Event, No Stream URL" ;
+    schema:startDate "2027-01-14T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, genid:3333333333333333 .
+
+# Invalid: two adr: places
+adr:eventTwoPlaces a schema:Event ;
+    schema:name "Two Places Event" ;
+    schema:startDate "2027-01-15T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, adr:place10 .
+
+# Invalid: two adr: places and a VirtualLocation
+adr:eventTwoPlacesOnline a schema:Event ;
+    schema:name "Two Places Hybrid Event" ;
+    schema:startDate "2027-01-16T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, adr:place10, genid:1111111111111111 .
+
+# Invalid: a genid location that is not typed schema:VirtualLocation
+adr:eventUntypedGenid a schema:Event ;
+    schema:name "Untyped Genid Event" ;
+    schema:startDate "2027-01-17T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, genid:4444444444444444 .
+
+# Invalid: a VirtualLocation that is not a genid
+adr:eventExternalVirtualLocation a schema:Event ;
+    schema:name "Unskolemized Online Event" ;
+    schema:startDate "2027-01-18T20:00:00"^^xsd:dateTime ;
+    schema:location adr:place1, ext:virtualLocation1 .
+
+# Valid event (the Violation is on genid:5555555555555555)
+adr:eventExtraProperty a schema:Event ;
+    schema:name "Extra Property Online Event" ;
+    schema:startDate "2027-01-19T20:00:00"^^xsd:dateTime ;
+    schema:location genid:5555555555555555 .
+
+# Valid event (the Violation is on genid:not-a-hash)
+adr:eventBadGenid a schema:Event ;
+    schema:name "Bad Genid Online Event" ;
+    schema:startDate "2027-01-20T20:00:00"^^xsd:dateTime ;
+    schema:location genid:not-a-hash .
 
 
 # ================= ENTITY METADATA =================

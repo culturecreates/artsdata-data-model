@@ -131,6 +131,50 @@ Indiquer le nom de la salle sous `name` et ajouter le nom du bâtiment sous `alt
 *Remarque : les URI d’Artsdata et de Wikidata sous `sameAs` pointent vers la salle Desjardins située à l’intérieur du Centre des arts Juliette-Lassonde.*
 
 
+## Événements en ligne et hybrides
+{: #evenements-en-ligne-et-hybrides}
+
+La valeur `location` d’un événement peut être un lieu physique (`Place`), un lieu virtuel ([`VirtualLocation`]({{ base }}/classes/virtual-location.html)), ou les deux :
+
+| Événement | `location` | `eventAttendanceMode` |
+| - | - | - |
+| En personne | un `Place` | `OfflineEventAttendanceMode` |
+| En ligne | une ou plusieurs entités `VirtualLocation` | `OnlineEventAttendanceMode` |
+| Hybride | un `Place` et une ou plusieurs entités `VirtualLocation` | `MixedEventAttendanceMode` |
+
+Un événement ne peut avoir qu’un seul `Place`. Si une même représentation est diffusée sur plusieurs plateformes, ajoutez un `VirtualLocation` par plateforme.
+
+Donnez à chaque `VirtualLocation` une `url` pointant vers l’endroit où le public peut regarder l’événement ou y participer, comme la page de diffusion ou de webinaire. Un `name` (par exemple, le nom de la plateforme) est facultatif. Un `VirtualLocation` sans `url` est accepté, mais Artsdata signale un avertissement.
+
+Exemple d’un événement hybride :
+```
+"eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+"location": [
+   {
+      "@type": "Place",
+      "name": "Salle Desjardins",
+      "sameAs": "http://kg.artsdata.ca/resource/K2-227",
+      "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Saint-Hyacinthe",
+         "addressRegion": "QC",
+         "postalCode": "J2S 9E2",
+         "streetAddress": "1705 Rue Saint-Antoine",
+         "addressCountry": "CA"
+      }
+   },
+   {
+      "@type": "VirtualLocation",
+      "name": "Diffusion en direct",
+      "url": "https://example.com/diffusion"
+   }
+],
+```
+
+Pour un événement en ligne, omettez le `Place` et utilisez `OnlineEventAttendanceMode`. Comme un événement en ligne n’a pas de salle dont Artsdata peut tirer le fuseau horaire, indiquez le décalage horaire dans `startDate` (par exemple, `2027-03-15T19:30:00-05:00`).
+
+Artsdata conserve le `name` et l’`url` de chaque `VirtualLocation`. Un `VirtualLocation` ne reçoit pas son propre identifiant Artsdata : il demeure une partie de son événement.
+
 ## Bonnes pratiques concernant la propriété `sameAs`
 
 - [Lignes directrices d'Artsdata concernant la propriété sameAs]({{ base }}/identifiers-guidelines/sameas.html)

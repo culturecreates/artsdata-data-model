@@ -12,8 +12,8 @@
    "Schema Property": "location",
    "Status": "Required",
    "Original Schema Definition": "The location of for example where the event is happening, an organization is located, or where an action takes place.",
-   "Artsdata-specific Note EN": "Enter the place where the event takes place. In the case of a physical venue, the value should be as precise as possible (for example, the performance hall inside the building instead of the building itself). For disambiguation and reconciliation purposes, it is strongly recommended to assign a sameAs link to the place's Wikidata or Artsdata URI. Otherwise, a complete PostalAddress entity, including the postal code, can help with disambiguation.",
-   "Artsdata-specific Note FR": "Saisissez les informations identifiant et décrivant le lieu où l'événement se déroule. Dans le cas d'un lieu physique, la valeur devrait préférablement être l'entité la plus précise (par exemple, la salle plutôt que le bâtiment dans lequel elle est située). Pour des fins de désambiguïsation et de réconciliation des événements, il est fortement recommandé de renseigner l'URI Wikidata et/ou Artsdata du lieu sous la propriété sameAs. À défaut d'identifiants, une adresse postale complète incluant le code postal peut faciliter la désambiguïsation."
+   "Artsdata-specific Note EN": "Enter where the event takes place: a Place for an in-person event, one or more VirtualLocation entities for an online event, or both for a hybrid event. An event can have only one Place. Each VirtualLocation should have a url pointing to where the audience can watch or join the event; it can also have a name. In the case of a physical venue, the value should be as precise as possible (for example, the performance hall inside the building instead of the building itself). For disambiguation and reconciliation purposes, it is strongly recommended to assign a sameAs link to the place's Wikidata or Artsdata URI. Otherwise, a complete PostalAddress entity, including the postal code, can help with disambiguation.",
+   "Artsdata-specific Note FR": "Saisissez les informations identifiant et décrivant le lieu où l'événement se déroule : un Place pour un événement en personne, une ou plusieurs entités VirtualLocation pour un événement en ligne, ou les deux pour un événement hybride. Un événement ne peut avoir qu'un seul Place. Chaque VirtualLocation devrait avoir une url pointant vers l'endroit où le public peut regarder l'événement ou y participer; elle peut aussi avoir un name. Dans le cas d'un lieu physique, la valeur devrait préférablement être l'entité la plus précise (par exemple, la salle plutôt que le bâtiment dans lequel elle est située). Pour des fins de désambiguïsation et de réconciliation des événements, il est fortement recommandé de renseigner l'URI Wikidata et/ou Artsdata du lieu sous la propriété sameAs. À défaut d'identifiants, une adresse postale complète incluant le code postal peut faciliter la désambiguïsation."
  },
  {
    "Order": 3,
@@ -100,8 +100,8 @@
    "Schema Property": "eventAttendanceMode",
    "Status": "Optional",
    "Original Schema Definition": "The eventAttendanceMode of an event indicates whether it occurs online, offline, or a mix.",
-   "Artsdata-specific Note EN": "Identify the manner in which audiences attend the event, such as online, offline, or mixed.",
-   "Artsdata-specific Note FR": "Identifiez la manière dont les publics assistent à l'événement, telle qu'en ligne, hors ligne ou hybride."
+   "Artsdata-specific Note EN": "Identify the manner in which audiences attend the event, such as online, offline, or mixed. Make it consistent with location: OfflineEventAttendanceMode with a Place, OnlineEventAttendanceMode with VirtualLocation entities only, and MixedEventAttendanceMode with a Place and VirtualLocation entities.",
+   "Artsdata-specific Note FR": "Identifiez la manière dont les publics assistent à l'événement, telle qu'en ligne, hors ligne ou hybride. Assurez-vous que cette valeur concorde avec location : OfflineEventAttendanceMode avec un Place, OnlineEventAttendanceMode avec des entités VirtualLocation seulement, et MixedEventAttendanceMode avec un Place et des entités VirtualLocation."
  },
  {
    "Order": 14,
