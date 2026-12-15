@@ -8,7 +8,6 @@ gem](https://rubygems.org/gems/shacl) (a pure-Ruby SHACL engine from the
 | Test file | Validates | Fixture |
 |---|---|---|
 | `test_shacl_core.rb` | `shacl/shacl_artsdata_common.ttl` + `shacl/shacl_artsdata_{event,liveperformancework,organization,place,person}.ttl`, loaded together | `fixtures/core-graph-fixture.ttl` |
-| `test_shacl_combined.rb` | both files loaded together | `fixtures/core-graph-fixture.ttl` |
 
 Each fixture is a small hand-written Turtle graph mixing valid and
 deliberately-invalid entities. Fixtures are loaded together with the real
@@ -54,4 +53,7 @@ bundle exec ruby -W0 test_shacl_core.rb
 1. Add the entity to the relevant fixture file, with a comment saying what
    it's testing.
 2. Add a test method asserting it does (or doesn't) appear in `violations`
-   (or `warnings`) — see `test_helper.rb` for how those are computed.
+   (or `warnings`) — see `test_helper.rb` for how those are computed. When
+   an entity could be flagged for more than one reason, assert on the shape
+   that reported it with `shapes_reporting` (as the hybrid and online event
+   tests do).

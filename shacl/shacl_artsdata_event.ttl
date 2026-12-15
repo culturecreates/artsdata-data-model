@@ -9,7 +9,8 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
 ####################################################
-# schema:Event / ado:Event, schema:EventSeries / ado:EventSeries
+# schema:Event / ado:Event, schema:EventSeries / ado:EventSeries,
+# schema:VirtualLocation (nested in an event's schema:location)
 # See shacl_artsdata_common.ttl for the shared shapes referenced below and
 # the file-set header. Must be loaded together with that file (and, for the
 # controlled-vocabulary check below, ontology/skos-event-types.ttl).
@@ -33,6 +34,7 @@ ads:EventShape
                 ads:EndDateSh,
                 ads:EventDescriptionSh,
                 ads:LocationSh,
+                ads:SinglePlaceLocationSh,
                 ads:EventStatusSh,
                 ads:EventAttendanceModeSh,
                 ads:EventImageSh,
@@ -80,16 +82,78 @@ ads:EventDescriptionSh
     sh:name "description" ;
     sh:minCount 0 .
 
+# An event has at most one Artsdata-minted (adr:) schema:Place and any number of
+# skolemized VirtualLocations (http://kg.artsdata.ca/genid/<hash>): a hybrid event has both,
+# an online event only VirtualLocations.
+# Source: construct_event_transform.sparql and MintService#skolemize_virtual_locations
+# (artsdata-api#325)
 ads:LocationSh
     a sh:PropertyShape ;
     sh:path schema:location ;
     sh:name "location" ;
     sh:minCount 1 ;
-    sh:maxCount 1 ;
     sh:nodeKind sh:IRI ;
-    sh:pattern "^http://kg\\.artsdata\\.ca/resource/" ;
-    sh:class schema:Place ;
-    sh:message "schema:location is required and must reference an Artsdata-minted (adr:) schema:Place."@en .
+    sh:or (
+        [ sh:pattern "^http://kg\\.artsdata\\.ca/resource/" ; sh:class schema:Place ; ]
+        [ sh:pattern "^http://kg\\.artsdata\\.ca/genid/" ; sh:class schema:VirtualLocation ; ]
+    ) ;
+    sh:message "schema:location is required: an Artsdata-minted (adr:) schema:Place, schema:VirtualLocations, or both."@en .
+
+# At most one schema:Place, counted by type. SPARQL because the shacl gem 0.4.3 ignores sh:qualifiedMaxCount;
+# a pair of distinct values, because the sparql gem 3.3.2 miscounts COUNT(DISTINCT) over an
+# OPTIONAL and mishandles a nested NOT EXISTS when $this is pre-bound.
+ads:SinglePlaceLocationSh
+    a sh:PropertyShape ;
+    sh:path schema:location ;
+    sh:name "single place location" ;
+    sh:sparql [
+        sh:message "An event can have only one schema:Place location. A hybrid event adds VirtualLocations."@en ;
+        sh:select """
+            SELECT DISTINCT $this
+            WHERE {
+                $this <http://schema.org/location> ?place1, ?place2 .
+                FILTER(?place1 != ?place2)
+                ?place1 a <http://schema.org/Place> .
+                ?place2 a <http://schema.org/Place> .
+            }
+        """ ;
+    ] .
+
+# A VirtualLocation is never minted: it is nested in its event, skolemized to
+# http://kg.artsdata.ca/genid/ + the first 16 hex characters of the SHA-256 of its triples
+# (same algorithm as artsdata-pipeline-action's Helper.skolemize_blank_nodes). Identical
+# VirtualLocations on different events share one genid. The mint transform copies only
+# rdf:type, schema:name and schema:url.
+ads:VirtualLocationShape
+    a sh:NodeShape ;
+    sh:name "Virtual Location Shape" ;
+    sh:targetClass schema:VirtualLocation ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^http://kg\\.artsdata\\.ca/genid/[0-9a-f]{16}$" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path schema:name ;
+        sh:name "virtual location name" ;
+        sh:minCount 0 ;
+        sh:uniqueLang true ;
+        sh:or (
+            [ sh:datatype rdf:langString ; ]
+            [ sh:datatype xsd:string ; ]
+        ) ;
+        sh:message "VirtualLocation schema:name must be text, with one value per language."@en ;
+    ] , [
+        sh:path schema:url ;
+        sh:name "virtual location url" ;
+        sh:nodeKind sh:IRI ;
+        sh:message "VirtualLocation schema:url must be a valid URL."@en ;
+    ] , [
+        sh:path schema:url ;
+        sh:name "virtual location url recommended" ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A VirtualLocation should have a schema:url."@en ;
+    ] .
 
 ads:EventStatusSh
     a sh:PropertyShape ;
