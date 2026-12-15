@@ -130,6 +130,50 @@ Enter the performance hall under location `name` and add the building name under
 ```
 *Note that the Artsdata and Wikidata URIs under `sameAs` point to the Salle Desjardins performance hall inside Centre des arts Juliette-Lassonde.*
 
+## Online and hybrid events
+{: #online-and-hybrid-events}
+
+An event's `location` can be a physical `Place`, an online [`VirtualLocation`]({{ base }}/classes/virtual-location.html), or both:
+
+| Event | `location` | `eventAttendanceMode` |
+| - | - | - |
+| In person | one `Place` | `OfflineEventAttendanceMode` |
+| Online | one or more `VirtualLocation` entities | `OnlineEventAttendanceMode` |
+| Hybrid | one `Place` and one or more `VirtualLocation` entities | `MixedEventAttendanceMode` |
+
+An event can have only one `Place`. If the same performance is streamed on more than one platform, add one `VirtualLocation` per platform.
+
+Give each `VirtualLocation` a `url` pointing to where the audience can watch or join the event, such as the streaming or webinar page. A `name` (for example, the platform's name) is optional. A `VirtualLocation` without a `url` is accepted, but Artsdata reports a warning.
+
+Example of a hybrid event:
+```
+"eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+"location": [
+   {
+      "@type": "Place",
+      "name": "Salle Desjardins",
+      "sameAs": "http://kg.artsdata.ca/resource/K2-227",
+      "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Saint-Hyacinthe",
+         "addressRegion": "QC",
+         "postalCode": "J2S 9E2",
+         "streetAddress": "1705 Rue Saint-Antoine",
+         "addressCountry": "CA"
+      }
+   },
+   {
+      "@type": "VirtualLocation",
+      "name": "Livestream",
+      "url": "https://example.com/livestream"
+   }
+],
+```
+
+For an online event, leave out the `Place` and use `OnlineEventAttendanceMode`. Since an online event has no venue to take a time zone from, include the time zone offset in `startDate` (for example, `2027-03-15T19:30:00-05:00`).
+
+Artsdata keeps the `name` and `url` of each `VirtualLocation`. A `VirtualLocation` does not get its own Artsdata ID: it stays part of its event.
+
 ## Good practices regarding location `sameAs`
 
 - [Artsdata guidelines about the schema:sameAs property]({{ base }}/identifiers-guidelines/sameas.html)
