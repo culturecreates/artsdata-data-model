@@ -5,8 +5,9 @@
 # tools -- e.g. an MCP server's get_schema tool -- can fetch one stable URL
 # instead of combining files themselves.
 #
-# shacl/shacl_artsdata.ttl (validates raw external submissions to the
-# Databus) is intentionally NOT included: it targets a different graph.
+# The dataset SHACL (validates raw external submissions to the Databus) is
+# not included: it targets a different graph and is maintained in
+# artsdata-api (app/services/shacl/shacl_artsdata.ttl).
 #
 # Also regenerates schema-overview/index.html (see generate_schema_overview.rb)
 # from the freshly written artsdata-schema.ttl, so the two files never drift

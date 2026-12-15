@@ -14,8 +14,10 @@
 # Validates the Artsdata CORE graph (the reconciled, Artsdata-minted graph
 # published at kg.artsdata.ca) for Event, LivePerformanceWork, Organization,
 # Place and Person. This is a different graph, with different rules, from
-# what shacl/shacl_artsdata.ttl validates (raw data POSTed by external
-# providers to the Artsdata Databus, per shacl_reports.md).
+# what the dataset SHACL validates (raw data POSTed by external providers to
+# the Artsdata Databus, per shacl_reports.md). The dataset SHACL is
+# maintained in artsdata-api (app/services/shacl/shacl_artsdata.ttl): see
+# shacl/README.md.
 #
 # One file per class, all sharing the ads: (http://kg.artsdata.ca/shacl/)
 # namespace and meant to always be loaded together as a single shapes graph:
