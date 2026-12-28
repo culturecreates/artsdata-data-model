@@ -120,6 +120,24 @@ SELECT ?metadata ?dateModified ?generatedAtTime ?activity ?startedAtTime ?commen
 LIMIT 100
 ```
 
+##### Minting date and last-modified date
+
+The minting date of an entity is the `prov:generatedAtTime` of its metadata resource. The last-modified date is `schema:dateModified` on the same resource. Neither is stored on the entity itself, and `schema:dateCreated` is not used for minted entities. To find the entities minted in a time window, follow `schema:about` from the metadata resource to the entity:
+
+```sparql
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?entity ?mintedAt WHERE {
+  ?metadata schema:about ?entity ;
+            prov:generatedAtTime ?mintedAt .
+  ?entity a schema:Event .
+  FILTER(?mintedAt >= "2026-12-21T00:00:00Z"^^xsd:dateTime)
+}
+ORDER BY DESC(?mintedAt)
+LIMIT 100
+```
+
 #### Sources and claims in the core data
 
 Each statement about a minted entity can be annotated with the source it was derived from: `<<s p o>> prov:wasDerivedFrom ?source` or `<<s p o>> prov:hadPrimarySource ?source`.
